@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { motion } from "framer-motion";
 
 const points = [
   "Precision Engineering Mindset",
@@ -10,23 +10,43 @@ const points = [
 
 const WhySection = () => {
   return (
-    <section className="py-32 px-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+    <section className="relative py-36 px-6 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-radial-top" />
+      <div className="absolute inset-0 noise-overlay" />
+
+      <div className="relative z-10 max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-[-0.02em] mb-5">
             Built for Structure. Designed for Scale.
           </h2>
-          <div className="w-16 h-px bg-primary mx-auto" />
-        </div>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="w-20 h-px bg-primary mx-auto origin-center"
+          />
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-6 max-w-2xl mx-auto">
-          {points.map((point) => (
-            <div key={point} className="flex items-center gap-4">
-              <div className="flex-shrink-0 w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center">
-                <Check className="w-4 h-4 text-primary" strokeWidth={2} />
-              </div>
-              <span className="text-foreground font-medium">{point}</span>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-5 max-w-2xl mx-auto">
+          {points.map((point, i) => (
+            <motion.div
+              key={point}
+              initial={{ opacity: 0, x: -15 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="flex items-center gap-4 py-2"
+            >
+              <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary/60" />
+              <span className="text-foreground font-medium text-[15px]">{point}</span>
+            </motion.div>
           ))}
         </div>
       </div>

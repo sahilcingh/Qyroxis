@@ -1,54 +1,77 @@
-import heroBg from "@/assets/hero-bg.jpg";
+import { motion } from "framer-motion";
+import AnimatedGrid from "./AnimatedGrid";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img
-          src={heroBg}
-          alt=""
-          className="w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
-      </div>
+      {/* Animated grid background */}
+      <AnimatedGrid />
+
+      {/* Gradient overlays for depth */}
+      <div className="absolute inset-0 bg-gradient-radial-top" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background" />
+      <div className="absolute inset-0 noise-overlay" />
 
       {/* Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        <div className="mb-8 opacity-0 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-          <span className="inline-block text-sm font-medium tracking-[0.3em] uppercase text-muted-foreground border border-border px-5 py-2 rounded-sm">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mb-10"
+        >
+          <span className="inline-block text-[11px] font-semibold tracking-[0.35em] uppercase text-muted-foreground border border-border/60 px-6 py-2.5 rounded-sm bg-surface/50 backdrop-blur-sm">
             Strategic Technology Engineering
           </span>
-        </div>
+        </motion.div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-8 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-[1.05] tracking-[-0.03em] mb-8"
+        >
           Engineering Intelligent
           <br />
-          Business Architecture.
-        </h1>
+          <span className="bg-gradient-to-r from-heading via-primary to-accent-glow bg-clip-text text-transparent">
+            Business Architecture.
+          </span>
+        </motion.h1>
 
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-14 leading-relaxed"
+        >
           Qyroxis designs precision software systems aligned to how your business operates — eliminating complexity and enabling scalable performance.
-        </p>
+        </motion.p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.8s" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.1 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
           <a
             href="#contact"
-            className="inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-wide bg-primary text-primary-foreground rounded-sm hover:bg-primary/90 transition-colors duration-300"
+            className="group relative inline-flex items-center justify-center px-9 py-4 text-sm font-semibold tracking-wide bg-primary text-primary-foreground rounded-sm overflow-hidden transition-all duration-500 glow-pulse hover:shadow-[0_0_40px_-8px_hsl(var(--accent-glow)/0.5)]"
           >
-            Start a Strategic Conversation
+            <span className="relative z-10">Start a Strategic Conversation</span>
+            {/* Light sweep on hover */}
+            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
           </a>
           <a
             href="#capabilities"
-            className="inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-wide border border-border text-foreground rounded-sm hover:bg-surface transition-colors duration-300"
+            className="inline-flex items-center justify-center px-9 py-4 text-sm font-semibold tracking-wide border border-border text-foreground rounded-sm hover:border-primary/40 hover:bg-surface-elevated transition-all duration-500"
           >
             Explore Capabilities
           </a>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      {/* Bottom gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 };
