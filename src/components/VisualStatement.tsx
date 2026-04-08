@@ -1,21 +1,39 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import architectureImg from "@/assets/architecture.jpg";
 
 const VisualStatement = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
+
   return (
-    <section className="relative py-40 px-6 overflow-hidden">
-      {/* Radial glow behind text */}
-      <div className="absolute inset-0 bg-gradient-radial-accent" />
+    <section ref={ref} className="relative py-0 overflow-hidden">
+      {/* Parallax background image */}
+      <motion.div style={{ y }} className="absolute inset-0">
+        <img
+          src={architectureImg}
+          alt="Modern architecture"
+          className="w-full h-full object-cover scale-110"
+          loading="lazy"
+          width={1280}
+          height={720}
+        />
+        <div className="absolute inset-0 bg-background/80 dark:bg-background/85" />
+        <div className="absolute inset-0 bg-gradient-radial-accent" />
+      </motion.div>
 
-      {/* Top and bottom glow lines */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-px glow-line" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-px glow-line" />
-
-      <div className="relative z-10 max-w-5xl mx-auto text-center">
+      <div className="relative z-10 max-w-5xl mx-auto text-center py-40 px-6">
         <motion.h2
-          initial={{ opacity: 0, y: 30, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          style={{ opacity }}
+          initial={{ y: 40 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-[-0.03em] leading-[1.1]"
         >
           <span className="bg-gradient-to-r from-heading via-heading to-muted-foreground bg-clip-text text-transparent">
@@ -28,8 +46,8 @@ const VisualStatement = () => {
         </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-8 text-muted-foreground text-base max-w-lg mx-auto"
