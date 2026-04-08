@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
+import { Shield, Target, Layers, Lock, Handshake } from "lucide-react";
 
 const points = [
-  "Precision Engineering Mindset",
-  "Business-Aligned Architecture",
-  "Scalable Infrastructure",
-  "Security-First Design",
-  "Long-Term Strategic Partnership",
+  { label: "Precision Engineering Mindset", icon: Target },
+  { label: "Business-Aligned Architecture", icon: Layers },
+  { label: "Scalable Infrastructure", icon: Layers },
+  { label: "Security-First Design", icon: Shield },
+  { label: "Long-Term Strategic Partnership", icon: Handshake },
 ];
 
 const WhySection = () => {
@@ -34,18 +35,21 @@ const WhySection = () => {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-5 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
           {points.map((point, i) => (
             <motion.div
-              key={point}
-              initial={{ opacity: 0, x: -15 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              key={point.label}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="flex items-center gap-4 py-2"
+              whileHover={{ x: 4 }}
+              className="flex items-center gap-4 py-3 px-4 rounded-lg hover:bg-surface-elevated transition-colors duration-300 group cursor-default"
             >
-              <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary/60" />
-              <span className="text-foreground font-medium text-[15px]">{point}</span>
+              <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                <point.icon className="w-4 h-4 text-primary" strokeWidth={1.5} />
+              </div>
+              <span className="text-foreground font-medium text-[15px]">{point.label}</span>
             </motion.div>
           ))}
         </div>

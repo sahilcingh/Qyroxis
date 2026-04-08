@@ -20,7 +20,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-10"
         >
-          <span className="inline-block text-[11px] font-semibold tracking-[0.35em] uppercase text-muted-foreground border border-border/60 px-6 py-2.5 rounded-sm bg-surface/50 backdrop-blur-sm">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.35em] uppercase text-muted-foreground border border-border/60 px-6 py-2.5 rounded-full bg-surface/50 backdrop-blur-sm">
             Strategic Technology Engineering
           </span>
         </motion.div>
@@ -55,15 +55,14 @@ const HeroSection = () => {
         >
           <a
             href="#contact"
-            className="group relative inline-flex items-center justify-center px-9 py-4 text-sm font-semibold tracking-wide bg-primary text-primary-foreground rounded-sm overflow-hidden transition-all duration-500 glow-pulse hover:shadow-[0_0_40px_-8px_hsl(var(--accent-glow)/0.5)]"
+            className="group relative inline-flex items-center justify-center px-9 py-4 text-sm font-semibold tracking-wide bg-primary text-primary-foreground rounded-full overflow-hidden transition-all duration-500 glow-pulse hover:shadow-[0_0_40px_-8px_hsl(var(--accent-glow)/0.5)]"
           >
             <span className="relative z-10">Start a Strategic Conversation</span>
-            {/* Light sweep on hover */}
             <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
           </a>
           <a
             href="#capabilities"
-            className="inline-flex items-center justify-center px-9 py-4 text-sm font-semibold tracking-wide border border-border text-foreground rounded-sm hover:border-primary/40 hover:bg-surface-elevated transition-all duration-500"
+            className="inline-flex items-center justify-center px-9 py-4 text-sm font-semibold tracking-wide border border-border text-foreground rounded-full hover:border-primary/40 hover:bg-surface-elevated transition-all duration-500"
           >
             Explore Capabilities
           </a>

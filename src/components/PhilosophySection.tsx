@@ -1,12 +1,19 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 const PhilosophySection = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.3, 1, 1, 0.3]);
+
   return (
-    <section className="relative py-36 px-6 bg-gradient-section noise-overlay overflow-hidden">
-      {/* Subtle accent glow */}
+    <section ref={ref} className="relative py-36 px-6 bg-gradient-section noise-overlay overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px glow-line" />
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
+      <motion.div style={{ opacity }} className="relative z-10 max-w-4xl mx-auto text-center">
         <motion.h2
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -36,7 +43,7 @@ const PhilosophySection = () => {
         >
           Modern enterprises suffer from fragmented tools and rigid platforms. Qyroxis engineers structured, high-performance systems tailored to your operational architecture, ensuring long-term clarity, control, and scalability.
         </motion.p>
-      </div>
+      </motion.div>
     </section>
   );
 };
