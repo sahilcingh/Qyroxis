@@ -1,4 +1,6 @@
 import { Linkedin, Twitter, Github, Mail, ArrowUpRight } from "lucide-react";
+import logoIconLight from "@/assets/Q_light.jpeg";
+import logoIconDark from "@/assets/Q_dark.jpeg";
 
 const socialLinks = [
   { icon: Linkedin, href: "#", label: "LinkedIn" },
@@ -20,9 +22,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <span className="text-2xl font-extrabold tracking-[-0.03em] text-heading block mb-4">
-              Qyroxis
-            </span>
+            <div className="flex items-center gap-3 mb-4">
+              <img src={logoIconLight} alt="Qyroxis" className="h-9 w-9 rounded-sm object-cover dark:hidden" />
+              <img src={logoIconDark} alt="Qyroxis" className="h-9 w-9 rounded-sm object-cover hidden dark:block" />
+              <span className="text-2xl font-extrabold tracking-[-0.03em] text-heading">
+                Qyroxis
+              </span>
+            </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               Strategic technology engineering for modern enterprises. Precision systems aligned to your operational architecture.
             </p>

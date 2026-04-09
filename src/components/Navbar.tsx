@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import logoLight from "@/assets/Qyroxis_dark.jpeg";
+import logoDark from "@/assets/Qyroxis.jpeg";
 
 const navLinks = [
   { label: "Capabilities", href: "#capabilities" },
@@ -28,8 +30,9 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="text-xl font-extrabold tracking-[-0.03em] text-heading">
-          Qyroxis
+        <a href="#" className="flex items-center">
+          <img src={logoLight} alt="Qyroxis" className="h-8 object-contain dark:hidden" />
+          <img src={logoDark} alt="Qyroxis" className="h-8 object-contain hidden dark:block" />
         </a>
 
         {/* Desktop nav */}
