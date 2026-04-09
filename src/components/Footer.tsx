@@ -1,11 +1,10 @@
-import { Linkedin, Twitter, Github, Mail, ArrowUpRight } from "lucide-react";
-import logoIconLight from "@/assets/Q_light.jpeg";
-import logoIconDark from "@/assets/Q_dark.jpeg";
+import { Linkedin, Twitter, Instagram, Mail, ArrowUpRight } from "lucide-react";
+import Logo from "./Logo"; // Imported the custom Logo component
 
 const socialLinks = [
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter / X" },
-  { icon: Github, href: "#", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/qyroxiss", label: "LinkedIn" },
+  { icon: Twitter, href: "https://x.com/qyroxis", label: "Twitter / X" },
+  { icon: Instagram, href: "https://www.instagram.com/qyroxis?igsh=eDF1aGdncjJzdG1z", label: "Instagram" },
 ];
 
 const footerLinks = [
@@ -22,13 +21,10 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <img src={logoIconLight} alt="Qyroxis" className="h-9 w-9 rounded-sm object-cover dark:hidden" />
-              <img src={logoIconDark} alt="Qyroxis" className="h-9 w-9 rounded-sm object-cover hidden dark:block" />
-              <span className="text-2xl font-extrabold tracking-[-0.03em] text-heading">
-                Qyroxis
-              </span>
-            </div>
+            {/* Replaced plain text with the Logo component */}
+            <a href="/" aria-label="Home" className="inline-block mb-6 hover:opacity-90 transition-opacity">
+              <Logo />
+            </a>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               Strategic technology engineering for modern enterprises. Precision systems aligned to your operational architecture.
             </p>
@@ -60,11 +56,11 @@ const Footer = () => {
               Connect
             </h4>
             <a
-              href="mailto:info@qyroxis.com"
+              href="mailto:contact@qyroxis.com"
               className="text-sm text-foreground/80 hover:text-heading transition-colors duration-300 inline-flex items-center gap-2 mb-6"
             >
               <Mail className="w-4 h-4" />
-              info@qyroxis.com
+              contact@qyroxis.com
             </a>
             <div className="flex items-center gap-3">
               {socialLinks.map((social) => (

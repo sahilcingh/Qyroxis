@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
-import logoLight from "@/assets/Qyroxis_dark.jpeg";
-import logoDark from "@/assets/Qyroxis.jpeg";
+import Logo from "./Logo"; // Make sure this points to the final Logo component
 
 const navLinks = [
   { label: "Capabilities", href: "#capabilities" },
@@ -30,9 +29,10 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="flex items-center">
-          <img src={logoLight} alt="Qyroxis" className="h-8 object-contain dark:hidden" />
-          <img src={logoDark} alt="Qyroxis" className="h-8 object-contain hidden dark:block" />
+        
+        {/* Clean Logo Wrapper - The Logo component handles its own layout and sizing */}
+        <a href="#" aria-label="Home" className="hover:opacity-90 transition-opacity">
+          <Logo />
         </a>
 
         {/* Desktop nav */}
