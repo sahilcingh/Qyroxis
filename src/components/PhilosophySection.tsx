@@ -22,8 +22,10 @@ const PhilosophySection = () => {
           className="text-3xl md:text-4xl lg:text-[3.2rem] font-extrabold leading-[1.15] tracking-[-0.02em] mb-10"
         >
           Software Should Fit Your Business —
-          <br />
-          Not the Other Way Around.
+          {/* Creating the space here with block and margin-top */}
+          <span className="block mt-6">
+            Not the Other Way Around.
+          </span>
         </motion.h2>
 
         <motion.div

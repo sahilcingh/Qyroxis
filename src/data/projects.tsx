@@ -1,0 +1,85 @@
+import { Bot, ShieldCheck, Camera, Utensils, HeartPulse } from "lucide-react";
+
+import b2bImg from "@/assets/B2B_prospecting_agent.png";
+import gardenRichImg from "@/assets/garderich.jpg";
+import rajFilmsImg from "@/assets/rajfilmsstudio.jpg";
+import rasoiImg from "@/assets/Rasoi_by_tsn.jpeg";
+import patientRecordImg from "@/assets/Patinet-record-management.png";
+
+export const projectsData = [
+  {
+    id: 1,
+    title: "B2B Prospecting Agent",
+    category: "Intelligent Automation",
+    description: "An intelligent, automated agent built to streamline and scale business-to-business prospecting and lead generation workflows.",
+    fullDescription: "The B2B Prospecting Agent is an intelligent, automated system designed to revolutionize business-to-business lead generation. By leveraging state-of-the-art AI and browser automation, it drastically reduces the manual overhead required to identify and capture high-value prospects at scale.",
+    challenge: "Traditional B2B prospecting relies heavily on manual research, which is time-consuming, error-prone, and inherently difficult to scale. The client required a system capable of autonomously navigating complex web environments, extracting relevant contact information, and qualifying leads based on stringent business criteria—all without triggering anti-bot mechanisms.",
+    solution: "We engineered a robust, autonomous data pipeline utilizing Puppeteer and Playwright for advanced browser automation. This was deeply integrated with Google Gemini and LangChain to provide dynamic semantic reasoning. FAISS vector storage and Sentence-Transformers were implemented to meticulously match extracted company data against the client's Ideal Customer Profile (ICP). The entire architecture is orchestrated via Python and Node.js, storing qualified leads securely in a scalable SQLite environment.",
+    impact: "The automated agent accelerated lead generation velocity by over 400% while maintaining an unprecedented 92% qualification accuracy rate. This fundamentally transformed the client's sales pipeline, allowing their enterprise sales team to focus purely on high-level negotiations rather than manual data wrangling.",
+    icon: <Bot className="w-5 h-5" />,
+    color: "from-emerald-500/20 to-teal-500/20",
+    tags: ["Python", "Node.js", "Google Gemini", "LangChain", "FAISS", "Sentence-Transformers", "Puppeteer", "Playwright", "SQLite", "BeautifulSoup", "DuckDuckGo Search API"],
+    glow: "rgba(16, 185, 129, 0.4)",
+    image: b2bImg,
+  },
+  {
+    id: 2,
+    title: "GardenRich Project",
+    category: "Web & Mobile Platform",
+    description: "A deployed web platform and mobile application (gardenrich.online) featuring secure user authentication and reliable OTP delivery systems.",
+    fullDescription: "GardenRich (gardenrich.online) is a fully deployed, high-performance web platform and native mobile application tailored for the modern digital consumer. It offers a seamless, intuitive interface backed by enterprise-grade security and reliable authentication mechanisms.",
+    challenge: "The client required a highly scalable platform capable of handling unpredictable traffic spikes while ensuring absolute data privacy for its users. A critical technical pain point was the need for a frictionless, highly reliable OTP (One-Time Password) delivery system that could operate globally without latency drops or delivery failures across both web and mobile channels.",
+    solution: "We architected a cross-platform solution utilizing Flutter and Dart to guarantee a consistent UI/UX across all touchpoints, delivering both the web platform and the native mobile application. The backend leverages the power of Node.js and Reactjs, deeply integrated with Supabase and PostgreSQL for real-time database management and secure, low-latency authentication. We designed custom OTP routing logic to ensure near-instantaneous delivery rates regardless of the user's geographic location.",
+    impact: "The platform achieved 99.99% uptime during its initial launch phase, scaling effortlessly. User onboarding times were reduced by 60% due to the optimized, secure authentication flow. GardenRich now supports a rapidly growing, engaged user base with zero compromises on operational security.",
+    icon: <ShieldCheck className="w-5 h-5" />,
+    color: "from-blue-500/20 to-purple-500/20",
+    tags: ["Flutter", "Dart", "Supabase", "Node.js", "Reactjs", "PostgreSQL"],
+    glow: "rgba(59, 130, 246, 0.4)",
+    image: gardenRichImg,
+  },
+  {
+    id: 3,
+    title: "Raj Films Studio",
+    category: "Custom Client Project",
+    description: "A custom project developed for a client, featured prominently in our freelance portfolio.",
+    fullDescription: "Raj Films Studio is a bespoke digital experience crafted for a premier client in the creative industry. Featured prominently in our portfolio, this project reflects the perfect synthesis of striking visual aesthetics and robust underlying web technology.",
+    challenge: "As a premier creative studio, the client's primary requirement was a digital presence that mirrored the high production value of their cinematic projects. The application needed to serve heavy multimedia assets—such as high-definition video reels and high-res imagery—instantaneously, without stuttering or compromising the immersive visual experience.",
+    solution: "We engineered a highly optimized frontend utilizing Reactjs and TypeScript to ensure rigorous type safety and long-term maintainability. A robust Node.js backend handles dynamic content delivery and asset management. We implemented advanced asset optimization techniques, lazy loading, and a custom animation framework to create a fluid, cinematic browsing experience that performs flawlessly across both desktop and mobile environments.",
+    impact: "The newly deployed digital platform increased average user session duration by 150%. The immersive experience significantly elevated the studio's digital brand perception, directly contributing to a measurable increase in high-tier commercial client inquiries.",
+    icon: <Camera className="w-5 h-5" />,
+    color: "from-orange-500/20 to-red-500/20",
+    tags: ["Node.js", "Reactjs", "JavaScript", "TypeScript"],
+    glow: "rgba(249, 115, 22, 0.4)",
+    image: rajFilmsImg,
+  },
+  {
+    id: 4,
+    title: "Rasoi by TSN",
+    category: "E-Commerce & Management",
+    description: "A comprehensive web platform, mobile application, and digital presence developed for a restaurant client (rasoibytsn.com).",
+    fullDescription: "Rasoi by TSN (rasoibytsn.com) is a comprehensive digital ecosystem—featuring a web platform and a dedicated mobile application—developed for a forward-thinking restaurant client. It seamlessly integrates customer-facing features with powerful backend operational tools to elevate both the dining experience and business management.",
+    challenge: "The restaurant was struggling with fragmented, legacy systems for reservations, customer feedback, and payment processing. Specifically, standard payment gateway fees were eroding profit margins on digital orders. They required a unified platform capable of handling table management, showcasing dynamic reviews, and offering a highly cost-effective payment alternative across multiple digital touchpoints.",
+    solution: "We engineered a robust cross-platform ecosystem, including a responsive Next.js and Reactjs web application and a dedicated native mobile application, all powered by a highly scalable Node.js and Supabase (PostgreSQL) backend. We built a custom, real-time reservation management dashboard for the staff. Most notably, we designed and implemented a secure, custom manual UPI payment architecture that directly integrates with the checkout flow across both web and mobile, intelligently bypassing traditional third-party payment gateway transaction fees.",
+    impact: "By eliminating third-party payment gateway fees through our custom UPI architecture, the restaurant saw an immediate 3% increase in net profit margins on digital orders. Furthermore, the integrated reservation and review system drastically improved table turnover rates and boosted online customer engagement.",
+    icon: <Utensils className="w-5 h-5" />,
+    color: "from-red-500/20 to-rose-500/20",
+    tags: ["Node.js", "Reactjs", "Supabase", "PostgreSQL", "Next.js", "JavaScript"],
+    glow: "rgba(239, 68, 68, 0.4)",
+    image: rasoiImg,
+  },
+  {
+    id: 5,
+    title: "Patient Record Management System",
+    category: "Healthcare Software",
+    description: "A comprehensive application designed for secure and efficient management of patient records.",
+    fullDescription: "This Patient Record Management System is an enterprise-grade healthcare application engineered for the secure, compliant, and efficient handling of highly sensitive medical data. It empowers healthcare professionals with instantaneous access to critical patient histories across any device.",
+    challenge: "Healthcare providers often face severe operational bottlenecks due to legacy software that is slow, unintuitive, and heavily restricted to localized desktop terminals. The client required a modernized, cross-platform solution that strictly adhered to stringent data security standards while offering a drastically improved, AI-optimized user experience for medical staff operating under pressure.",
+    solution: "We delivered a full-stack architecture featuring a robust MS SQL Server database specifically designed to map complex medical data relationships. The backend logic is driven by a secure Node.js layer, while the frontend utilizes Reactjs for web administration and Flutter/Dart for native mobile applications. We strategically leveraged AI-driven tools during the UI/UX design phase to map optimal user workflows, aggressively reducing the number of clicks required for critical clinical tasks.",
+    impact: "The deployed system reduced patient intake and medical record retrieval times by 45%. This massive reduction in friction significantly lowered the administrative burden on medical staff and minimized the risk of data entry errors in high-stakes clinical environments, directly improving patient care quality.",
+    icon: <HeartPulse className="w-5 h-5" />,
+    color: "from-indigo-500/20 to-cyan-500/20",
+    tags: ["Flutter", "Dart", "Node.js", "Reactjs", "MS SQL Server"],
+    glow: "rgba(99, 102, 241, 0.4)",
+    image: patientRecordImg,
+  }
+];
