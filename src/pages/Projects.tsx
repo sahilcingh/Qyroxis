@@ -52,20 +52,19 @@ const Projects = () => {
             transition={{ duration: 0.8, ease: "easeOut", type: "spring", bounce: 0.4 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-semibold uppercase tracking-widest mb-8 backdrop-blur-md"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>Futuristic Engineering</span>
+            <span>OUR WORK</span>
           </motion.div>
           
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/50"
           >
-            Pioneering the <br className="hidden md:block" />
+            Systems We've <br className="hidden md:block" />
             <span className="text-primary inline-block relative">
-              Next Era.
-              <motion.span 
+              Shipped.
+              <motion.span
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 1.2, delay: 0.8, ease: "circOut" }}
@@ -73,14 +72,14 @@ const Projects = () => {
               />
             </span>
           </motion.h1>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light"
           >
-            A curated collection of our most ambitious architectures, intelligent systems, and scalable digital solutions.
+            Real infrastructure built for real businesses. Every project here is live and running.
           </motion.p>
         </motion.div>
       </section>

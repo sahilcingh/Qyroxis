@@ -7,6 +7,7 @@ const ContactSection = () => {
     name: "",
     company: "",
     email: "",
+    challenge: "",
     description: "",
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -39,7 +40,7 @@ const ContactSection = () => {
       if (result.success) {
         setStatus("success");
         // Reset form after successful submission
-        setFormData({ name: "", company: "", email: "", description: "" });
+        setFormData({ name: "", company: "", email: "", challenge: "", description: "" });
         
         // Return to idle state after 4 seconds
         setTimeout(() => setStatus("idle"), 4000);
@@ -105,6 +106,15 @@ const ContactSection = () => {
               className="w-full px-5 py-4 bg-card/60 backdrop-blur-sm border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 focus:bg-card transition-all duration-300 text-sm disabled:opacity-50"
             />
           ))}
+          <textarea
+            placeholder="What are you trying to solve?"
+            rows={3}
+            disabled={status === "loading"}
+            maxLength={500}
+            value={formData.challenge}
+            onChange={(e) => setFormData({ ...formData, challenge: e.target.value })}
+            className="w-full px-5 py-4 bg-card/60 backdrop-blur-sm border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 focus:bg-card transition-all duration-300 resize-none text-sm disabled:opacity-50"
+          />
           <textarea
             placeholder="Brief description of your project"
             rows={4}

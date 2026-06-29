@@ -44,7 +44,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-14 leading-relaxed"
         >
-          Qyroxis designs precision software systems aligned to how your business operates — eliminating complexity and enabling scalable performance.
+          We build custom mobile apps, backend systems, and AI automation for founders who've outgrown generic software. Every system is designed around how your business actually runs.
         </motion.p>
 
         <motion.div

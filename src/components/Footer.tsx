@@ -26,7 +26,7 @@ const Footer = () => {
               <Logo />
             </a>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Strategic technology engineering for modern enterprises. Precision systems aligned to your operational architecture.
+              Custom software infrastructure for operations-heavy businesses. Built for structure. Designed for scale.
             </p>
           </div>
 
