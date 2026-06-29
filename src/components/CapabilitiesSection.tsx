@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Server, Smartphone, Cpu, Cloud } from "lucide-react";
 import serverRoomImg from "@/assets/server-room.jpg";
 
@@ -6,7 +6,7 @@ const capabilities = [
   {
     title: "Enterprise Systems",
     description:
-      "Scalable backend architectures engineered for operational heavy lifting — from inventory ecosystems to complex record infrastructures.",
+      "Scalable backend architectures engineered for operational heavy lifting â€” from inventory ecosystems to complex record infrastructures.",
     icon: Server,
   },
   {
@@ -101,3 +101,4 @@ const CapabilitiesSection = () => {
 };
 
 export default CapabilitiesSection;
+

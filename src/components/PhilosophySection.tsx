@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+﻿import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 const PhilosophySection = () => {
@@ -21,7 +21,7 @@ const PhilosophySection = () => {
           transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="text-3xl md:text-4xl lg:text-[3.2rem] font-extrabold leading-[1.15] tracking-[-0.02em] mb-10"
         >
-          Software Should Fit Your Business —
+          Software Should Fit Your Business â€”
           {/* Creating the space here with block and margin-top */}
           <span className="block mt-6">
             Not the Other Way Around.

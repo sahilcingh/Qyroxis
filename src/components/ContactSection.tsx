@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, CheckCircle, Loader2, AlertCircle } from "lucide-react";
 
@@ -71,7 +71,7 @@ const ContactSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl lg:text-[3.2rem] font-extrabold tracking-[-0.02em] mb-6 leading-[1.15]">
-            Your Systems Should Be an Advantage —
+            Your Systems Should Be an Advantage
             <br />
             <br></br>
             Not a Limitation.
@@ -223,7 +223,7 @@ export default ContactSection;
 //           className="text-center mb-16"
 //         >
 //           <h2 className="text-3xl md:text-4xl lg:text-[3.2rem] font-extrabold tracking-[-0.02em] mb-6 leading-[1.15]">
-//             Your Systems Should Be an Advantage —
+//             Your Systems Should Be an Advantage
 //             <br />
 //             Not a Limitation.
 //           </h2>

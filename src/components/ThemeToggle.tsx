@@ -14,6 +14,8 @@ const ThemeToggle = () => {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("theme", dark ? "dark" : "light");
+    const favicon = document.getElementById("site-favicon") as HTMLLinkElement | null;
+    if (favicon) favicon.href = dark ? "/Q-light-nobg.png" : "/Q-dark-nobg.png";
   }, [dark]);
 
   return (
